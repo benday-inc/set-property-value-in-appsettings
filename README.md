@@ -1,9 +1,9 @@
-![build-test](https://github.com/benday-inc/set-property-value-in-appsettings/workflows/build-test/badge.svg)
+[![build-test](https://github.com/benday-inc/set-property-value-in-appsettings/actions/workflows/test.yml/badge.svg)](https://github.com/benday-inc/set-property-value-in-appsettings/actions/workflows/test.yml)
 
-# Edit a property value in JSON file
+# Set a property value in a JSON file
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 https://www.honestcheetah.com  
 info@benday.com  
@@ -23,16 +23,16 @@ This action helps you to edit property values in a JSON file.  For example, if y
 
 ## Usage
 
-To edit a connection string inside of an appsettings.json file:  
+To set a property value inside of an appsettings.json file:  
 ```yaml
 - name: Edit property string value in appsettings.json
   uses: benday-inc/set-property-value-in-appsettings@v3
   with:
-    pathtosettingsfile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
+    pathToSettingsFile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
     keyname1: 'level1'
     keyname2: 'level2'
     keyname3: 'level3'
-    valuetoset: 'the new value'
+    valueToSet: 'the new value'
 ```
 
 The yaml sample above would set the following value in a json file:
@@ -52,8 +52,8 @@ The yaml sample above would set the following value in a json file:
 - None
 
 ### Inputs
-- `pathtosettingsfile` - Path to the json (ex: appsettings.json) file
-- `valuetoset` - The string value to set
+- `pathToSettingsFile` - Path to the json (ex: appsettings.json) file
+- `valueToSet` - The string value to set
 - `keyname1` - Name for the root level property
 - `keyname2` - [optional] Name for the second level property
 - `keyname3` - [optional] Name for the third level property
@@ -74,3 +74,10 @@ Run the [release workflow](https://github.com/benday-inc/set-property-value-in-a
 2. Bump the version in `package.json` and commit the updated `dist/` folder
 3. Push a versioned tag (e.g. `v3.1.0`) and update the floating major-version tag (e.g. `v3`)
 4. Create a GitHub Release
+
+## Other GitHub Actions from Benjamin Day Consulting
+
+- [deploy-ef-core-migration](https://github.com/benday-inc/deploy-ef-core-migration): deploy EF Core migrations from compiled DLLs
+- [edit-dbconnstr-in-appsettings](https://github.com/benday-inc/edit-dbconnstr-in-appsettings): set a connection string in appsettings.json
+- [download-latest-artifact](https://github.com/benday-inc/download-latest-artifact): download the latest artifact from another workflow
+- [download-artifact](https://github.com/benday-inc/download-artifact): download an artifact from a specific workflow run

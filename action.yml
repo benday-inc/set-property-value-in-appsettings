@@ -19,7 +19,7 @@ inputs:
     default: null
   valueToSet:
     required: true
-    description: 'value for the connection string'
+    description: 'The string value to set'
     default: ''
 runs:
   using: 'node24'
